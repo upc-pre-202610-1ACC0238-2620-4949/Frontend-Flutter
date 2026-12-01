@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../../common/api_config.dart';
+import '../../common/local_storage.dart';
 import '../../common/session.dart';
 import '../../shared/presentation/app_theme.dart';
 import '../../shared/presentation/main_shell.dart';
+import '../../shared/presentation/terms_page.dart';
 import '../data/auth_service.dart';
+import 'register_page.dart';
 
 /// Disenos 01 y 02: Sign in (y el error de credenciales).
 class LoginPage extends StatefulWidget {
@@ -22,6 +25,13 @@ class _LoginPageState extends State<LoginPage> {
   bool _showPassword = false;
   bool _loading = false;
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    // El ultimo correo usado se guarda en el telefono
+    _emailController.text = LocalStorage.lastEmail;
+  }
 
   @override
   void dispose() {
@@ -45,7 +55,7 @@ class _LoginPageState extends State<LoginPage> {
     });
 
     try {
-      Session.currentAccount = await _service.signIn(email, password);
+      await Session.signIn(await _service.signIn(email, password));
       if (!mounted) return;
       // pushReplacement: al volver atras no regresa al login
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const MainShell()));
@@ -129,11 +139,21 @@ class _LoginPageState extends State<LoginPage> {
                     : const Text('Iniciar sesión', style: TextStyle(fontSize: 16)),
               ),
             ),
-            const SizedBox(height: 24),
-            const Text(
-              'Usuario de prueba (mock): usuario@smartgas.com / smartgas',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.muted, fontSize: 12),
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 56,
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(shape: const StadiumBorder()),
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RegisterPage())),
+                child: const Text('Crear una cuenta', style: TextStyle(fontSize: 16)),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Center(
+              child: TextButton(
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TermsPage())),
+                child: const Text('Términos y condiciones'),
+              ),
             ),
           ],
         ),

@@ -4,7 +4,7 @@
     <!-- Camara para escanear el QR de los sensores -->
     <uses-permission android:name="android.permission.CAMERA" />
     <application
-        android:label="SmartGas"
+        android:label="SmartGas Resto"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true">

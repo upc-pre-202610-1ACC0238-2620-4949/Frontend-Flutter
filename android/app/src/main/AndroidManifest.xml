@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- La app consume el backend SmartGas por HTTP -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Camara para escanear el QR de los sensores -->
+    <uses-permission android:name="android.permission.CAMERA" />
     <application
         android:label="SmartGas"
         android:name="${applicationName}"
